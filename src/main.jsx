@@ -2,8 +2,8 @@ import React, { useEffect, useState } from 'react';
 import { createRoot } from 'react-dom/client';
 import {
   ArrowRight, Award, Bell, BookOpen, Check, Clock3, ExternalLink,
-  Heart, Instagram, Laptop, MapPin, Menu, MessageCircle, Phone, Play, Smartphone,
-  Star, Users, X, Youtube
+  Camera as Instagram, Heart, Laptop, MapPin, Menu, MessageCircle, Phone, Play, Smartphone,
+  CirclePlay as Youtube, Star, Users, X
 } from 'lucide-react';
 import './styles.css';
 
@@ -11,7 +11,7 @@ import './styles.css';
 const CONFIG = {
   name: 'Padmini Vidhya Niketan',
   location: 'Laxmi Nagar',
-  tagline: 'Best Coaching for Class 10th, 11th & 12th',
+  tagline: 'Coaching Classes in Laxmi Nagar for Classes 10-12',
   about: 'A premier institute in Laxmi Nagar, Delhi offering coaching for Class 10th, 11th, 12th, JEE Maths, CA Foundation and CMA.',
   phone: '+91 99110 00896',
   phoneHref: 'tel:+919911000896',
@@ -186,7 +186,7 @@ function App() {
 
   useEffect(() => {
     document.title = window.location.pathname === '/' || window.location.pathname === '/index.html'
-      ? 'Padmini Vidhya Niketan | Coaching in Laxmi Nagar, Delhi'
+      ? 'Coaching Institute in Laxmi Nagar | Padmini Vidhya Niketan'
       : 'Page not found | Padmini Vidhya Niketan';
   }, []);
 
@@ -261,12 +261,12 @@ function App() {
         <img src={CONFIG.logo} width="800" height="298" alt="Padmini Vidhya Niketan logo" />
         <span><strong>Padmini Vidhya Niketan</strong><small>Coaching institute · Laxmi Nagar</small></span>
       </a>
-      <nav className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
+      <nav id="main-navigation" className={menuOpen ? 'nav open' : 'nav'} aria-label="Main navigation">
         {navItems.map((item) => <a key={item} href={`#${item.toLowerCase()}`} onClick={() => setMenuOpen(false)}>{item}</a>)}
-        <a className="nav-app" href={CONFIG.studentAppUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Student App <ExternalLink size={14} /></a>
+        <a className="nav-app" href={CONFIG.studentAppUrl} target="_blank" rel="noopener noreferrer" onClick={() => setMenuOpen(false)}>Padmini Vidhya Niketan student app <ExternalLink size={14} /></a>
         <a className="nav-cta" href="#book">Book Free Demo <ArrowRight size={16} /></a>
       </nav>
-      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'}>{menuOpen ? <X /> : <Menu />}</button>
+      <button className="menu-toggle" onClick={() => setMenuOpen(!menuOpen)} aria-label={menuOpen ? 'Close menu' : 'Open menu'} aria-expanded={menuOpen} aria-controls="main-navigation">{menuOpen ? <X /> : <Menu />}</button>
     </header>
 
     <main>
@@ -288,7 +288,7 @@ function App() {
         </div>
         <div className="hero-visual reveal">
           <div className="hero-card">
-            <div className="hero-student"><img src={CONFIG.heroPhoto} width="1200" height="900" alt="Amaarendra Kumar with students of Padmini Vidhya Niketan" fetchpriority="high" /></div>
+            <div className="hero-student"><img src={CONFIG.heroPhoto} width="1200" height="900" alt="Amaarendra Kumar with students of Padmini Vidhya Niketan" fetchPriority="high" /></div>
             <div className="float-badge badge-trial"><span><b>10 Days</b><small>Free Trial Classes</small></span></div>
             <div className="float-badge badge-rating"><Star size={16} fill="currentColor" /><span><b>5.0</b><small>on Google · 28 reviews</small></span></div>
           </div>
@@ -304,7 +304,7 @@ function App() {
           <div className="app-promo-icon"><Smartphone size={27} /></div>
           <div className="app-promo-copy"><span className="eyebrow">Student App</span><h2>Learn on our App</h2><p>Notes, classes and updates in one place.</p></div>
           <div className="app-promo-features"><span><BookOpen size={16} /> Notes</span><span><Play size={16} /> Classes</span><span><Bell size={16} /> Updates</span></div>
-          <a className="button primary" href={CONFIG.studentAppUrl} target="_blank" rel="noopener noreferrer">Open App <ExternalLink size={15} /></a>
+          <a className="button primary" href={CONFIG.studentAppUrl} target="_blank" rel="noopener noreferrer">Open Padmini Vidhya Niketan student app <ExternalLink size={15} /></a>
         </div>
       </section>
 
@@ -322,7 +322,7 @@ function App() {
           const CourseIcon = /JEE|CA|CMA/.test(name) ? Award : BookOpen;
           return <article className="course-card reveal" key={name}>
           <div className="course-name"><span className="course-icon"><CourseIcon size={20} aria-hidden="true" /></span><div className="course-copy"><h3>{name}</h3><p>{COURSE_DESCRIPTIONS[name]}</p></div></div>
-          <a className="course-enquire" href={waMessage(`Hello, I would like to enquire about ${name}.`)} target="_blank" rel="noopener noreferrer">Enquire <ArrowRight size={15} /></a>
+          <a className="course-enquire" href={waMessage(`Hello, I would like to enquire about ${name}.`)} target="_blank" rel="noopener noreferrer">Enquire about {name} <ArrowRight size={15} /></a>
         </article>;
         })}</div>
       </section>
@@ -345,12 +345,12 @@ function App() {
           <div><strong>9</strong><span>Toppers at 90% or above</span></div>
           <div><strong>5.0</strong><span>Google rating</span></div>
         </div>
-        <div className="topper-grid">{CONFIG.toppers.map(({ name, score, photo, width, height, objectPosition }, index) => <figure className="topper-card reveal" key={`${name}-${index}`}><img className="topper-avatar" width={width} height={height} loading="lazy" decoding="async" src={photo} alt={`${name}, student topper at Padmini Vidhya Niketan`} style={objectPosition ? { objectPosition } : undefined} /><figcaption><strong>{name}</strong><span data-count-up={score}>{score}%</span></figcaption></figure>)}</div>
+        <div className="topper-grid">{CONFIG.toppers.map(({ name, score, photo, width, height, objectPosition }, index) => <figure className="topper-card reveal" key={`${name}-${index}`}><img className="topper-avatar" width={width} height={height} loading="lazy" decoding="async" src={photo} alt={`${name}, ${score}% topper at Padmini Vidhya Niketan`} style={objectPosition ? { objectPosition } : undefined} /><figcaption><strong>{name}</strong><span data-count-up={score}>{score}%</span></figcaption></figure>)}</div>
       </section>
 
       <section className="section videos-section" id="videos">
         <SectionTitle eyebrow="Videos" title="YouTube channels" />
-        <div className="channel-grid">{CONFIG.youtube.map((channel) => <article className="channel-card reveal" key={channel.name}><div className="channel-copy"><Youtube size={24} /><h3>{channel.name}</h3><a className="text-link" href={channel.url} target="_blank" rel="noopener noreferrer">Subscribe <ExternalLink size={14} /></a></div></article>)}</div>
+        <div className="channel-grid">{CONFIG.youtube.map((channel) => <article className="channel-card reveal" key={channel.name}><div className="channel-copy"><Youtube size={24} /><h3>{channel.name}</h3><a className="text-link" href={channel.url} target="_blank" rel="noopener noreferrer">Subscribe to {channel.name} on YouTube <ExternalLink size={14} /></a></div></article>)}</div>
       </section>
 
       <section className="reviews-section">
@@ -358,13 +358,13 @@ function App() {
       </section>
 
       <section className="section booking-section" id="book">
-        <div className="booking-layout"><div><SectionTitle eyebrow="Demo class" title="Book a free demo class" copy="Call or message Padmini Vidhya Niketan to ask about a class." /><div className="booking-note"><Check size={17} /> 10 days of free trial classes</div><div className="booking-note"><Check size={17} /> Offline and online batches</div><div className="booking-note"><Check size={17} /> Individual guidance</div></div><form className="booking-form reveal" onSubmit={submitForm}><div className="form-heading"><span className="eyebrow">Demo class enquiry</span><h3>Student details</h3></div><label className="honeypot" aria-hidden="true">Leave this field empty<input tabIndex="-1" autoComplete="off" name="website" /></label><div className="form-row"><label>Student name<input required maxLength="80" name="name" autoComplete="name" placeholder="Student name" /></label><label>Parent name<input required maxLength="80" name="parent" autoComplete="name" placeholder="Parent or guardian name" /></label></div><div className="form-row"><label>Phone number<input required maxLength="24" name="phone" type="tel" inputMode="tel" pattern="[0-9+ ()-]{10,24}" autoComplete="tel" placeholder="+91 ..." /></label><label>Class<select required name="class"><option value="">Select class</option>{['10th', '11th', '12th', 'JEE Maths', 'CA Foundation', 'CMA Foundation', 'CMA Inter OMSM'].map((item) => <option key={item}>{item}</option>)}</select></label></div><div className="form-row"><label>Preferred batch<select required name="batch"><option value="">Select batch</option><option>Mon-Wed-Fri</option><option>Tue-Thu-Sat</option></select></label><label>Mode<select required name="mode"><option value="">Select mode</option><option>Offline</option><option>Online</option></select></label></div><label>Message (optional)<textarea maxLength="500" name="message" rows="3" placeholder="Message"></textarea></label><label className="consent"><input required type="checkbox" name="consent" /> I agree to share these details via WhatsApp. <a href="/privacy.html">Privacy Policy</a></label><button className="button primary form-submit">{formState === 'success' ? <><Check size={17} /> WhatsApp opened. We will contact you shortly.</> : <>Continue to WhatsApp <ArrowRight size={17} /></>}</button><small className="form-disclaimer">Your details are placed in a WhatsApp message; this website does not store enquiries.</small></form></div>
+        <div className="booking-layout"><div><SectionTitle eyebrow="Demo class" title="Book a free demo class" copy="Call or message Padmini Vidhya Niketan to ask about a class." /><div className="booking-note"><Check size={17} /> 10 days of free trial classes</div><div className="booking-note"><Check size={17} /> Offline and online batches</div><div className="booking-note"><Check size={17} /> Individual guidance</div></div><form className="booking-form reveal" onSubmit={submitForm}><div className="form-heading"><span className="eyebrow">Demo class enquiry</span><h3>Student details</h3></div><label className="honeypot" aria-hidden="true">Leave this field empty<input tabIndex="-1" autoComplete="off" name="website" /></label><div className="form-row"><label>Student name<input required maxLength="80" name="name" autoComplete="name" placeholder="Student name" /></label><label>Parent name<input required maxLength="80" name="parent" autoComplete="name" placeholder="Parent or guardian name" /></label></div><div className="form-row"><label>Phone number<input required maxLength="24" name="phone" type="tel" inputMode="tel" pattern="[0-9+ ()-]{10,24}" autoComplete="tel" placeholder="+91 ..." /></label><label>Class<select required name="class"><option value="">Select class</option>{['10th', '11th', '12th', 'JEE Maths', 'CA Foundation', 'CMA Foundation', 'CMA Inter OMSM'].map((item) => <option key={item}>{item}</option>)}</select></label></div><div className="form-row"><label>Preferred batch<select required name="batch"><option value="">Select batch</option><option>Mon-Wed-Fri</option><option>Tue-Thu-Sat</option></select></label><label>Mode<select required name="mode"><option value="">Select mode</option><option>Offline</option><option>Online</option></select></label></div><label>Message (optional)<textarea maxLength="500" name="message" rows="3" placeholder="Message"></textarea></label><label className="consent"><input required type="checkbox" name="consent" /> I agree to share these details via WhatsApp. <a href="/privacy">Privacy Policy</a></label><button className="button primary form-submit">{formState === 'success' ? <><Check size={17} /> WhatsApp opened. We will contact you shortly.</> : <>Continue to WhatsApp <ArrowRight size={17} /></>}</button><small className="form-disclaimer">Your details are placed in a WhatsApp message; this website does not store enquiries.</small></form></div>
       </section>
 
       <section className="contact-section" id="contact"><div className="contact-inner"><SectionTitle eyebrow="Contact" title="Visit Padmini Vidhya Niketan" copy={CONFIG.address} /><div className="contact-grid"><div className="contact-details"><a href={CONFIG.phoneHref} target="_blank" rel="noopener noreferrer"><Phone size={19} /><span><small>Phone</small>{CONFIG.phone}</span></a><a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={19} /><span><small>WhatsApp</small>Message Padmini Vidhya Niketan</span></a><div><MapPin size={19} /><span><small>Address</small>{CONFIG.address}</span></div><div><Clock3 size={19} /><span><small>Hours</small>{CONFIG.hours}</span></div></div><iframe className="map-frame" loading="lazy" title="Map showing Padmini Vidhya Niketan in Laxmi Nagar, Delhi" src={CONFIG.mapEmbedUrl} referrerPolicy="no-referrer-when-downgrade" /></div></div></section>
     </main>
 
-    <footer><div className="footer-inner"><div className="footer-brand"><img width="800" height="298" loading="lazy" src={CONFIG.logo} alt="Padmini Vidhya Niketan logo" /><p>{CONFIG.name}<br />{CONFIG.address}</p></div><div><h2>Sections</h2>{navItems.slice(0, 5).map((item) => <a href={`#${item.toLowerCase()}`} key={item}>{item}</a>)}</div><div><h2>Contact</h2><a href={CONFIG.phoneHref} target="_blank" rel="noopener noreferrer">{CONFIG.phone}</a><a href={CONFIG.email ? `mailto:${CONFIG.email}` : '#'} target="_blank" rel="noopener noreferrer">{CONFIG.email}</a><a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp us</a><a href={CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer"><Instagram size={13} aria-hidden="true" /> Instagram <ExternalLink size={13} aria-hidden="true" /></a><a href={CONFIG.studentAppUrl} target="_blank" rel="noopener noreferrer"><Smartphone size={13} aria-hidden="true" /> Student App <ExternalLink size={13} aria-hidden="true" /></a>{CONFIG.youtube.map((channel) => <a href={channel.url} target="_blank" rel="noopener noreferrer" key={channel.name}><Youtube size={13} aria-hidden="true" /> YouTube · {channel.name}</a>)}<a href="/privacy.html">Privacy Policy</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Padmini Vidhya Niketan</span></div></footer>
+    <footer><div className="footer-inner"><div className="footer-brand"><img width="800" height="298" loading="lazy" src={CONFIG.logo} alt="Padmini Vidhya Niketan logo" /><p>{CONFIG.name}<br />{CONFIG.address}</p></div><div><h2>Sections</h2>{navItems.slice(0, 5).map((item) => <a href={`#${item.toLowerCase()}`} key={item}>{item}</a>)}</div><div><h2>Contact</h2><a href={CONFIG.phoneHref} target="_blank" rel="noopener noreferrer">{CONFIG.phone}</a><a href={CONFIG.email ? `mailto:${CONFIG.email}` : '#'} target="_blank" rel="noopener noreferrer">{CONFIG.email}</a><a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer">WhatsApp us</a><a href={CONFIG.instagramUrl} target="_blank" rel="noopener noreferrer"><Instagram size={13} aria-hidden="true" /> Instagram <ExternalLink size={13} aria-hidden="true" /></a><a href={CONFIG.studentAppUrl} target="_blank" rel="noopener noreferrer"><Smartphone size={13} aria-hidden="true" /> Student App <ExternalLink size={13} aria-hidden="true" /></a>{CONFIG.youtube.map((channel) => <a href={channel.url} target="_blank" rel="noopener noreferrer" key={channel.name}><Youtube size={13} aria-hidden="true" /> YouTube · {channel.name}</a>)}<a href="/privacy">Privacy Policy</a></div></div><div className="footer-bottom"><span>© {new Date().getFullYear()} Padmini Vidhya Niketan</span></div></footer>
     <div className="mobile-bar"><a href={CONFIG.phoneHref} target="_blank" rel="noopener noreferrer"><Phone size={18} /> Call</a><a href={CONFIG.whatsapp} target="_blank" rel="noopener noreferrer"><MessageCircle size={18} /> WhatsApp</a></div>
   </div>;
 }
